@@ -1,0 +1,54 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import { company } from '../../data/site';
+---
+
+<section class="section section--alt" id="company">
+  <div class="container">
+    <SectionHeading en="Company">会社概要</SectionHeading>
+    <dl class="company card" data-reveal>
+      {
+        company.map((c) => (
+          <div>
+            <dt>{c.label}</dt>
+            <dd>{c.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .company {
+    max-width: 880px;
+    margin-inline: auto;
+    padding: 12px 36px;
+  }
+  .company > div {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 16px;
+    padding: 18px 0;
+  }
+  .company > div + div {
+    border-top: 1px solid var(--c-line);
+  }
+  .company dt {
+    font-weight: 700;
+  }
+  @media (max-width: 767px) {
+    .company {
+      padding: 8px 20px;
+    }
+    .company > div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+      padding: 14px 0;
+    }
+    .company dt {
+      font-size: 13px;
+      color: var(--c-text-sub);
+    }
+  }
+</style>

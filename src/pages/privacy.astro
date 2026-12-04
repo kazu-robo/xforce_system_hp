@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+// ※内容は一般的なひな形です。公開前に会社情報を反映し、必要に応じて専門家の確認を受けてください。
+---
+
+<BaseLayout title="プライバシーポリシー" mobileCta={false}>
+  <PageHero en="Privacy policy" title="プライバシーポリシー" />
+
+  <div class="section">
+    <div class="container policy">
+      <p>
+        X Force（以下「当社」）は、お客様の個人情報を適切に取り扱うことが社会的責務であると考え、以下のとおりプライバシーポリシーを定めます。
+      </p>
+
+      <h2>1. 取得する個人情報</h2>
+      <p>当社は、お問い合わせフォーム等を通じて、氏名、会社名、メールアドレス、電話番号、ご相談内容などの情報を取得します。</p>
+
+      <h2>2. 利用目的</h2>
+      <ul>
+        <li>お問い合わせ・ご相談への回答、ご連絡のため</li>
+        <li>お見積り、ご提案、契約の締結・履行のため</li>
+        <li>当社サービスに関するご案内のため</li>
+        <li>サービスの改善および新サービスの検討のため</li>
+      </ul>
+
+      <h2>3. 第三者への提供</h2>
+      <p>当社は、法令に基づく場合を除き、ご本人の同意なく個人情報を第三者に提供することはありません。</p>
+
+      <h2>4. 安全管理</h2>
+      <p>当社は、個人情報の漏えい、滅失またはき損の防止のため、必要かつ適切な安全管理措置を講じます。</p>
+
+      <h2>5. 外部サービスへの情報送信について</h2>
+      <p>当サイトでは、以下の外部サービスを利用しており、閲覧に伴い利用者の情報が各事業者に送信される場合があります。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>サービス</th><th>送信先</th><th>送信される情報</th><th>目的</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Google Fonts</td><td>Google LLC</td><td>IPアドレス、ブラウザ情報等</td><td>Webフォントの表示</td>
+            </tr>
+            <tr>
+              <td>YouTube（動画再生時）</td><td>Google LLC</td><td>IPアドレス、閲覧情報等</td><td>動画の表示・再生</td>
+            </tr>
+            <tr>
+              <td>Google Analytics（導入時）</td><td>Google LLC</td><td>閲覧ページ、端末情報、Cookie等</td><td>アクセス状況の分析</td>
+            </tr>
+            <tr>
+              <td>お問い合わせフォーム送信サービス</td><td>準備中</td><td>フォームの入力内容</td><td>お問い合わせの受付</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>6. 開示・訂正・削除等の請求</h2>
+      <p>ご本人から個人情報の開示、訂正、利用停止、削除等のご請求があった場合は、ご本人であることを確認のうえ、法令に従い速やかに対応します。</p>
+
+      <h2>7. お問い合わせ窓口</h2>
+      <p>X Force（所在地・連絡先：準備中）</p>
+
+      <h2>8. 改定</h2>
+      <p>当社は、必要に応じて本ポリシーを改定することがあります。改定後の内容は当サイトに掲載した時点から効力を生じます。</p>
+
+      <p class="policy__date">制定日：準備中</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .policy {
+    max-width: 880px;
+  }
+  .policy h2 {
+    margin: 40px 0 12px;
+    font-size: 20px;
+    font-weight: 900;
+    padding-left: 14px;
+    border-left: 4px solid var(--c-blue-deep);
+  }
+  .policy ul {
+    list-style: disc;
+    padding-left: 1.4em;
+  }
+  .table-wrap {
+    margin-top: 16px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th,
+  td {
+    padding: 10px 12px;
+    border: 1px solid var(--c-line);
+    text-align: left;
+  }
+  th {
+    background: var(--c-bg-alt);
+  }
+  .policy__date {
+    margin-top: 40px;
+    text-align: right;
+    color: var(--c-text-sub);
+  }
+</style>

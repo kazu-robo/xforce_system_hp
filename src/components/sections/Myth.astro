@@ -1,0 +1,182 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import { myths } from '../../data/content';
+---
+
+<section class="section section--dark" id="myth">
+  <div class="container">
+    <SectionHeading en="Break the common sense">
+      システム開発の“常識”は、<br /><span class="text-grad">もう古い。</span>
+      <Fragment slot="lead">
+        オリジナルのシステムは「大企業だけのもの」ではありません。X Force は、その常識を変えます。
+      </Fragment>
+    </SectionHeading>
+
+    <div class="myth">
+      <div class="myth__head" aria-hidden="true">
+        <span></span>
+        <span>これまでの常識</span>
+        <span></span>
+        <span class="myth__head-new">X Force なら</span>
+      </div>
+      <ul>
+        {
+          myths.map((m, i) => (
+            <li class="myth__row" data-reveal style={`--delay:${i * 0.1}s`}>
+              <span class="myth__label">{m.label}</span>
+              <span class="myth__old">
+                <span class="sr-only">これまで：</span>
+                <s>{m.old}</s>
+              </span>
+              <span class="myth__arrow" aria-hidden="true" />
+              <span class="myth__new">
+                <span class="sr-only">X Force：</span>
+                {m.now}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .myth {
+    max-width: 960px;
+    margin-inline: auto;
+  }
+  .myth__head,
+  .myth__row {
+    display: grid;
+    grid-template-columns: 110px 1fr 64px 1.15fr;
+    align-items: center;
+    gap: 16px;
+  }
+  .myth__head {
+    padding: 0 24px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--c-text-on-dark-sub);
+    letter-spacing: 0.08em;
+  }
+  .myth__head-new {
+    color: var(--c-gold);
+  }
+  .myth ul {
+    display: grid;
+    gap: 12px;
+  }
+  .myth__row {
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .myth__label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    border-radius: 8px;
+    background: rgba(47, 139, 255, 0.16);
+    color: #b9d6ff;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .myth__old {
+    color: var(--c-text-on-dark-sub);
+    font-size: clamp(15px, 1.8vw, 17px);
+  }
+  .myth__old s {
+    position: relative;
+    text-decoration: none;
+  }
+  .myth__old s::after {
+    /* 常識を「打ち消す」赤い斜線 */
+    content: '';
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    top: 50%;
+    height: 2px;
+    background: #ff5a5a;
+    transform: scaleX(0) rotate(-4deg);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+    transition-delay: calc(var(--delay, 0s) + 0.5s);
+  }
+  .myth__arrow {
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), var(--c-gold));
+    position: relative;
+  }
+  .myth__arrow::after {
+    content: '';
+    position: absolute;
+    right: -2px;
+    top: -5px;
+    border: 6px solid transparent;
+    border-left: 9px solid var(--c-gold);
+    border-right: 0;
+  }
+  .myth__new {
+    color: #fff;
+    font-size: clamp(18px, 2.4vw, 24px);
+    font-weight: 900;
+    transition:
+      opacity 0.5s,
+      transform 0.5s;
+    transition-delay: calc(var(--delay, 0s) + 0.9s);
+  }
+  .js .myth__row:not(.is-visible) .myth__new {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  .myth__row.is-visible .myth__old s::after,
+  html:not(.js) .myth__old s::after {
+    transform: scaleX(1) rotate(-4deg);
+  }
+
+  @media (max-width: 767px) {
+    .myth__head {
+      display: none;
+    }
+    .myth__row {
+      grid-template-columns: 1fr 40px;
+      grid-template-areas:
+        'label label'
+        'old old'
+        'new new';
+      gap: 8px;
+      padding: 18px;
+    }
+    .myth__label {
+      grid-area: label;
+      justify-self: start;
+      padding: 0 12px;
+      height: 28px;
+      font-size: 13px;
+    }
+    .myth__old {
+      grid-area: old;
+    }
+    .myth__arrow {
+      display: none;
+    }
+    .myth__new {
+      grid-area: new;
+      padding-left: 22px;
+      position: relative;
+    }
+    .myth__new::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      border: 6px solid transparent;
+      border-left: 9px solid var(--c-gold);
+      transform: translateY(-50%);
+    }
+  }
+</style>

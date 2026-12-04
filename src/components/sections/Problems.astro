@@ -1,0 +1,115 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import { problems } from '../../data/content';
+---
+
+<section class="section" id="problems">
+  <div class="container">
+    <SectionHeading en="Problems">こんなお悩み、<br class="sp" />ありませんか？</SectionHeading>
+
+    <ul class="problems">
+      {
+        problems.map((p, i) => (
+          <li class="problem card" data-reveal style={`--delay:${(i % 3) * 0.08}s`}>
+            <span class="problem__icon">
+              <Icon name={p.icon} size={26} />
+            </span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="problems__answer" data-reveal>
+      その悩み、<strong>会社の規模に関係なく</strong>解決できます。
+    </p>
+  </div>
+</section>
+
+<style>
+  .problems {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .problem {
+    padding: 28px;
+  }
+  .problem__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--c-blue-soft);
+    color: var(--c-blue-deep);
+  }
+  .problem h3 {
+    margin-top: 18px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .problem p {
+    margin-top: 8px;
+    color: var(--c-text-sub);
+    font-size: 15px;
+  }
+  .problems__answer {
+    position: relative;
+    margin-top: 56px;
+    text-align: center;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 900;
+    line-height: 1.6;
+  }
+  .problems__answer strong {
+    background: linear-gradient(transparent 62%, rgba(232, 184, 74, 0.45) 62%);
+  }
+  .problems__answer::before {
+    content: '';
+    display: block;
+    width: 2px;
+    height: 48px;
+    margin: 0 auto 24px;
+    background: linear-gradient(var(--c-line), var(--c-blue));
+  }
+  .sp {
+    display: none;
+  }
+  @media (max-width: 1023px) {
+    .problems {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 767px) {
+    .sp {
+      display: inline;
+    }
+    .problems {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .problem {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      column-gap: 16px;
+      padding: 20px;
+    }
+    .problem__icon {
+      grid-row: span 2;
+      width: 48px;
+      height: 48px;
+    }
+    .problem h3 {
+      margin-top: 0;
+      font-size: 16px;
+    }
+    .problem p {
+      margin-top: 4px;
+      font-size: 14px;
+    }
+  }
+</style>

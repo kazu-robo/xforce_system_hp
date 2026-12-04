@@ -1,0 +1,13 @@
+---
+interface Props {
+  en: string;
+  center?: boolean;
+}
+const { en, center = true } = Astro.props;
+---
+
+<div class:list={['sec-head', { 'sec-head--center': center }]} data-reveal>
+  <p class="sec-head__en">{en}</p>
+  <h2 class="sec-head__title"><slot /></h2>
+  {Astro.slots.has('lead') && <p class="sec-head__lead"><slot name="lead" /></p>}
+</div>

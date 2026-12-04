@@ -1,0 +1,86 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import { services } from '../../data/content';
+---
+
+<section class="section" id="service">
+  <div class="container">
+    <SectionHeading en="Service">
+      こんなシステムを、<br class="sp" />御社専用につくれます。
+      <Fragment slot="lead">業種や規模を問わず、毎日の「面倒」「ミスが怖い」をシステムで解決します。</Fragment>
+    </SectionHeading>
+
+    <ul class="services">
+      {
+        services.map((s, i) => (
+          <li data-reveal style={`--delay:${(i % 4) * 0.06}s`}>
+            <Icon name={s.icon} size={30} />
+            <span>{s.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="services__more" data-reveal>ここにない業務も、お気軽にご相談ください。</p>
+  </div>
+</section>
+
+<style>
+  .sp {
+    display: none;
+  }
+  .services {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .services li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 140px;
+    padding: 20px 12px;
+    border-radius: var(--radius);
+    background: var(--c-bg-alt);
+    text-align: center;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.5;
+    transition:
+      background-color 0.2s,
+      transform 0.2s;
+  }
+  .services li :global(svg) {
+    color: var(--c-blue-deep);
+  }
+  .services li:hover {
+    background: var(--c-blue-soft);
+    transform: translateY(-3px);
+  }
+  .services__more {
+    margin-top: 32px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--c-text-sub);
+  }
+  @media (max-width: 1023px) {
+    .services {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 767px) {
+    .sp {
+      display: inline;
+    }
+    .services {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .services li {
+      min-height: 112px;
+      font-size: 14px;
+    }
+  }
+</style>

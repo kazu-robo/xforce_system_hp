@@ -1,0 +1,274 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import { contact } from '../../data/site';
+import { industries, sizes } from '../../data/content';
+import { url } from '../../lib/url';
+---
+
+<section class="section section--dark" id="contact" data-hide-mobile-cta>
+  <div class="container">
+    <SectionHeading en="Contact">
+      まずは<span class="text-grad">無料相談</span>から。
+      <Fragment slot="lead">
+        「こんなことできる？」というざっくりしたご相談でも大歓迎です。内容を確認のうえ、担当者よりご連絡いたします。
+      </Fragment>
+    </SectionHeading>
+
+    <form
+      class="form"
+      data-contact-form
+      data-endpoint={contact.formEndpoint}
+      data-thanks={url('thanks/')}
+      novalidate
+    >
+      <div class="form__grid">
+        <label class="field">
+          <span class="field__label">お名前<em>必須</em></span>
+          <input type="text" name="name" autocomplete="name" required placeholder="例）山田 太郎" />
+        </label>
+        <label class="field">
+          <span class="field__label">会社名・屋号<em>必須</em></span>
+          <input type="text" name="company" autocomplete="organization" required placeholder="例）株式会社〇〇" />
+        </label>
+        <label class="field">
+          <span class="field__label">メールアドレス<em>必須</em></span>
+          <input type="email" name="email" autocomplete="email" required placeholder="例）info@example.com" />
+        </label>
+        <label class="field">
+          <span class="field__label">電話番号</span>
+          <input type="tel" name="tel" autocomplete="tel" placeholder="例）052-000-0000" />
+        </label>
+        <label class="field">
+          <span class="field__label">業種</span>
+          <select name="industry">
+            <option value="">選択してください</option>
+            {industries.map((i) => <option>{i}</option>)}
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label">従業員規模</span>
+          <select name="size">
+            <option value="">選択してください</option>
+            {sizes.map((s) => <option>{s}</option>)}
+          </select>
+        </label>
+        <label class="field field--full">
+          <span class="field__label">ご相談内容<em>必須</em></span>
+          <textarea
+            name="message"
+            rows="6"
+            required
+            placeholder="例）生徒の予約と出席をExcelで管理していて、毎月の請求書づくりに時間がかかっています。まとめて効率化できないか相談したいです。"
+          ></textarea>
+        </label>
+        <label class="field field--full">
+          <span class="field__label">ご紹介者様（紹介でお問い合わせの場合）</span>
+          <input type="text" name="referrer" placeholder="例）〇〇様からのご紹介" />
+        </label>
+        <!-- 迷惑送信対策（人には見えない項目） -->
+        <label class="hp" aria-hidden="true">
+          website<input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+
+      <label class="agree">
+        <input type="checkbox" name="agree" required />
+        <span><a href={url('privacy/')} target="_blank" rel="noopener">プライバシーポリシー</a>に同意する</span>
+      </label>
+
+      <p class="form__error" data-form-error role="alert" hidden></p>
+
+      <div class="form__submit">
+        <button class="btn btn--primary" type="submit" data-track="form_submit">
+          無料相談を申し込む
+          <Icon name="arrow" size={20} />
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .form {
+    max-width: 880px;
+    margin-inline: auto;
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+  .form__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .field {
+    display: grid;
+    gap: 8px;
+  }
+  .field--full {
+    grid-column: 1 / -1;
+  }
+  .field__label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .field__label em {
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: var(--c-gold);
+    color: #1b1405;
+    font-size: 11px;
+    font-style: normal;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    background: rgba(5, 7, 12, 0.6);
+    color: #fff;
+    font-size: 16px;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #9aa8bf 50%), linear-gradient(135deg, #9aa8bf 50%, transparent 50%);
+    background-position:
+      calc(100% - 22px) 50%,
+      calc(100% - 16px) 50%;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+  }
+  .field select option {
+    color: #000;
+  }
+  .field textarea {
+    resize: vertical;
+    line-height: 1.7;
+  }
+  .field ::placeholder {
+    color: #64748b;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--c-blue);
+    box-shadow: 0 0 0 3px rgba(47, 139, 255, 0.3);
+  }
+  .field.is-invalid input,
+  .field.is-invalid textarea {
+    border-color: #ff6b6b;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+  }
+  .agree {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    cursor: pointer;
+  }
+  .agree input {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--c-gold);
+  }
+  .agree a {
+    color: var(--c-gold-light);
+  }
+  .form__error {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: rgba(255, 90, 90, 0.12);
+    color: #ffb4b4;
+    text-align: center;
+    font-size: 14px;
+  }
+  .form__submit {
+    margin-top: 24px;
+    text-align: center;
+  }
+  .form__submit .btn {
+    min-width: 320px;
+  }
+  .form__submit .btn[disabled] {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  @media (max-width: 767px) {
+    .form__grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .form__submit .btn {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const errorBox = form.querySelector<HTMLElement>('[data-form-error]')!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const showError = (msg: string) => {
+      errorBox.textContent = msg;
+      errorBox.hidden = false;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.hidden = true;
+
+      // 入力チェック
+      let firstInvalid: HTMLElement | null = null;
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]').forEach((el) => {
+        const ok = el.type === 'checkbox' ? (el as HTMLInputElement).checked : el.checkValidity() && el.value.trim() !== '';
+        el.closest('.field')?.classList.toggle('is-invalid', !ok);
+        if (!ok && !firstInvalid) firstInvalid = el;
+      });
+      if (firstInvalid) {
+        showError('未入力の必須項目、またはプライバシーポリシーへの同意がありません。');
+        (firstInvalid as HTMLElement).focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      if (data.get('website')) return; // ボットによる送信
+
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        showError('現在、お問い合わせフォームは準備中です。恐れ入りますが、公開までしばらくお待ちください。');
+        return;
+      }
+
+      submit.disabled = true;
+      try {
+        // Google Apps Script 等へ送信（レスポンスは読まない）
+        await fetch(endpoint, { method: 'POST', body: data, mode: 'no-cors' });
+        const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+        gtag?.('event', 'generate_lead', { method: 'contact_form' });
+        location.href = form.dataset.thanks!;
+      } catch {
+        showError('送信に失敗しました。時間をおいて再度お試しください。');
+        submit.disabled = false;
+      }
+    });
+  }
+</script>

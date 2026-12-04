@@ -1,0 +1,126 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import { faqs } from '../../data/content';
+---
+
+<section class="section" id="faq">
+  <div class="container">
+    <SectionHeading en="FAQ">よくあるご質問</SectionHeading>
+
+    <div class="faq">
+      {
+        faqs.map((f) => (
+          <details class="faq__item" data-reveal>
+            <summary>
+              <span class="faq__q num">Q</span>
+              <span class="faq__question">{f.q}</span>
+              <span class="faq__toggle" aria-hidden="true" />
+            </summary>
+            <div class="faq__answer">
+              <span class="faq__a num">A</span>
+              <p>{f.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    max-width: 880px;
+    margin-inline: auto;
+    display: grid;
+    gap: 12px;
+  }
+  .faq__item {
+    border-radius: var(--radius);
+    background: var(--c-bg-alt);
+    overflow: hidden;
+  }
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__q,
+  .faq__a {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 16px;
+  }
+  .faq__q {
+    background: var(--c-blue-deep);
+    color: #fff;
+  }
+  .faq__a {
+    background: var(--grad-gold);
+    color: #1b1405;
+  }
+  .faq__question {
+    flex: 1;
+    line-height: 1.6;
+  }
+  .faq__toggle {
+    position: relative;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+  .faq__toggle::before,
+  .faq__toggle::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 16px;
+    height: 2px;
+    background: var(--c-blue-deep);
+    transition: transform 0.25s;
+  }
+  .faq__toggle::after {
+    transform: rotate(90deg);
+  }
+  .faq__item[open] .faq__toggle::after {
+    transform: rotate(0deg);
+  }
+  .faq__answer {
+    display: flex;
+    gap: 16px;
+    padding: 0 24px 22px;
+  }
+  .faq__answer p {
+    padding-top: 4px;
+    color: var(--c-text-sub);
+  }
+  @media (max-width: 767px) {
+    .faq__item summary {
+      padding: 16px;
+      gap: 12px;
+      font-size: 15px;
+    }
+    .faq__answer {
+      padding: 0 16px 18px;
+      gap: 12px;
+      font-size: 15px;
+    }
+    .faq__q,
+    .faq__a {
+      width: 30px;
+      height: 30px;
+      font-size: 14px;
+    }
+  }
+</style>

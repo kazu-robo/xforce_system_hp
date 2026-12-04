@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+import { anchor } from '../lib/url';
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'うちの業務でもできる？ まずは聞いてみてください。',
+  text = 'ご相談・お見積りは無料です。オンラインでも対応します。',
+} = Astro.props;
+---
+
+<aside class="cta-band">
+  <div class="container cta-band__inner" data-reveal>
+    <div>
+      <p class="cta-band__title">{title}</p>
+      <p class="cta-band__text">{text}</p>
+    </div>
+    <a class="btn btn--primary" href={anchor('#contact')} data-track="cta_band">
+      無料で相談する
+      <Icon name="arrow" size={20} />
+    </a>
+  </div>
+</aside>
+
+<style>
+  .cta-band {
+    position: relative;
+    padding: 48px 0;
+    background:
+      linear-gradient(115deg, transparent 70%, rgba(232, 184, 74, 0.18) 70%, rgba(232, 184, 74, 0.18) 76%, transparent 76%),
+      linear-gradient(120deg, var(--c-blue-deep), #0f3d8f 60%, var(--c-navy));
+    color: #fff;
+    overflow: hidden;
+  }
+  .cta-band__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .cta-band__title {
+    font-size: clamp(19px, 2.6vw, 26px);
+    font-weight: 900;
+    line-height: 1.5;
+  }
+  .cta-band__text {
+    margin-top: 4px;
+    opacity: 0.85;
+  }
+  .cta-band .btn {
+    flex-shrink: 0;
+  }
+  @media (max-width: 767px) {
+    .cta-band__inner {
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+    }
+  }
+</style>

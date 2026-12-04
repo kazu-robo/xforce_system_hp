@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { url } from '../lib/url';
+---
+
+<BaseLayout title="ページが見つかりません" mobileCta={false} noindex>
+  <PageHero en="404 Not found" title="ページが見つかりません" />
+  <div class="section">
+    <div class="container notfound">
+      <p>お探しのページは、移動または削除された可能性があります。</p>
+      <a class="btn btn--blue" href={url()}>トップページへ戻る</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .notfound {
+    display: grid;
+    gap: 24px;
+    justify-items: center;
+    text-align: center;
+  }
+</style>

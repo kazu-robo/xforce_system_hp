@@ -1,0 +1,132 @@
+---
+// 学習塾事例：3年間の投資額と削減額の比較グラフ
+import { numbers, jukuTotalCost, jukuRoi } from '../data/site';
+
+const { juku } = numbers;
+const costRatio = (jukuTotalCost / juku.saving) * 100;
+---
+
+<figure class="savings" data-reveal>
+  <figcaption class="savings__caption">3年間の投資と効果</figcaption>
+
+  <div class="savings__row">
+    <div class="savings__label">
+      <span>投資額</span>
+      <small>初期{juku.initial}万円＋月{juku.monthly}万円×{juku.years * 12}ヶ月</small>
+    </div>
+    <div class="savings__track">
+      <span class="savings__bar savings__bar--cost" style={`--w:${costRatio}%`}></span>
+    </div>
+    <p class="savings__value"><span class="num" data-count-to={jukuTotalCost}>{jukuTotalCost}</span>万円</p>
+  </div>
+
+  <div class="savings__row">
+    <div class="savings__label">
+      <span>削減額</span>
+      <small>{juku.years}年間の経費削減</small>
+    </div>
+    <div class="savings__track">
+      <span class="savings__bar savings__bar--saving" style="--w:100%"></span>
+    </div>
+    <p class="savings__value savings__value--big"><span class="num" data-count-to={juku.saving}>{juku.saving}</span>万円</p>
+  </div>
+
+  <p class="savings__roi">
+    投資の約<span class="num" data-count-to={jukuRoi} data-decimals="1">{jukuRoi.toFixed(1)}</span>倍のリターン
+  </p>
+</figure>
+
+<style>
+  .savings {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: var(--radius);
+    background: rgba(5, 7, 12, 0.55);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .savings__caption {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--c-text-on-dark-sub);
+    letter-spacing: 0.06em;
+  }
+  .savings__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'label value'
+      'track track';
+    align-items: end;
+    gap: 8px 12px;
+  }
+  .savings__label {
+    grid-area: label;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    font-weight: 700;
+  }
+  .savings__label small {
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--c-text-on-dark-sub);
+  }
+  .savings__track {
+    grid-area: track;
+    height: 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+  .savings__bar {
+    display: block;
+    height: 100%;
+    width: var(--w);
+    border-radius: inherit;
+    transform-origin: left;
+    transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+  }
+  .js .savings:not(.is-visible) .savings__bar {
+    transform: scaleX(0);
+  }
+  .savings__bar--cost {
+    background: linear-gradient(90deg, #3b4a66, #64748b);
+  }
+  .savings__bar--saving {
+    background: var(--grad-brand);
+  }
+  .savings__value {
+    grid-area: value;
+    color: #fff;
+    font-weight: 700;
+  }
+  .savings__value .num {
+    font-size: 28px;
+    margin-right: 2px;
+  }
+  .savings__value--big .num {
+    font-size: clamp(40px, 5vw, 56px);
+    line-height: 1;
+    background: var(--grad-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .savings__roi {
+    padding-top: 18px;
+    border-top: 1px solid var(--c-line-dark);
+    text-align: center;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+  }
+  .savings__roi .num {
+    margin: 0 4px;
+    font-size: 40px;
+    color: var(--c-gold);
+  }
+</style>

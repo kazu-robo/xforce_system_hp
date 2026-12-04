@@ -1,0 +1,188 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import { numbers } from '../../data/site';
+import { anchor } from '../../lib/url';
+---
+
+<section class="section section--alt" id="price">
+  <div class="container">
+    <SectionHeading en="Price">
+      料金の目安
+      <Fragment slot="lead">必要な機能に絞ってつくるから、無理のない価格で始められます。</Fragment>
+    </SectionHeading>
+
+    <div class="plans">
+      <div class="plan card" data-reveal>
+        <p class="plan__name">初期開発</p>
+        <p class="plan__price"><span class="num">{numbers.initialFrom}</span>万円〜</p>
+        <p class="plan__desc">ヒアリング・設計・開発・導入支援</p>
+      </div>
+      <div class="plan__plus" aria-hidden="true"><Icon name="plus" size={28} /></div>
+      <div class="plan card" data-reveal style="--delay:.1s">
+        <p class="plan__name">月額運用</p>
+        <p class="plan__price"><span class="num">{numbers.monthlyFrom}</span>万円〜<small>／月</small></p>
+        <p class="plan__desc">サーバー・保守・軽微な改修・お問い合わせ対応</p>
+      </div>
+    </div>
+    <p class="note price__tax">※表示価格はすべて税別です。</p>
+
+    <div class="examples" data-reveal>
+      <p class="examples__title">価格の例</p>
+      <dl>
+        <div>
+          <dt>Excel業務を1つWeb化（小規模）</dt>
+          <dd>初期 <strong>{numbers.initialFrom}万円〜</strong></dd>
+        </div>
+        <div>
+          <dt>学習塾の予約・出席・請求システム一式</dt>
+          <dd>初期 <strong>{numbers.juku.initial}万円</strong>＋月 <strong>{numbers.juku.monthly}万円</strong></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="subsidy" data-reveal>
+      <div class="subsidy__icon"><Icon name="shield" size={30} /></div>
+      <div>
+        <p class="subsidy__title">補助金の活用もご相談ください</p>
+        <p>
+          ものづくり補助金や、愛知県・各市町村のDX関連補助金などを活用できる可能性があります。対象となる制度の調査や申請のサポートも行います。
+        </p>
+        <p class="note">※補助金の対象・採択は制度や時期により異なります。</p>
+      </div>
+    </div>
+
+    <div class="price__cta" data-reveal>
+      <a class="btn btn--blue" href={anchor('#contact')} data-track="cta_price">
+        無料でお見積りする
+        <Icon name="arrow" size={20} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .plans {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    max-width: 900px;
+    margin-inline: auto;
+  }
+  .plan {
+    padding: 36px 28px;
+    text-align: center;
+    border-top: 4px solid var(--c-blue);
+  }
+  .plan__name {
+    font-weight: 700;
+    color: var(--c-text-sub);
+  }
+  .plan__price {
+    margin-top: 8px;
+    font-size: 22px;
+    font-weight: 900;
+  }
+  .plan__price .num {
+    font-size: clamp(52px, 7vw, 68px);
+    line-height: 1.1;
+    margin-right: 4px;
+    color: var(--c-blue-deep);
+  }
+  .plan__price small {
+    font-size: 16px;
+  }
+  .plan__desc {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--c-text-sub);
+  }
+  .plan__plus {
+    color: var(--c-blue-deep);
+  }
+  .price__tax {
+    max-width: 900px;
+    margin: 12px auto 0;
+    text-align: right;
+  }
+  .examples {
+    max-width: 900px;
+    margin: 40px auto 0;
+    padding: 24px 28px;
+    border-radius: var(--radius);
+    background: #fff;
+    border: 1px solid var(--c-line);
+  }
+  .examples__title {
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .examples dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 12px 0;
+    border-top: 1px dashed var(--c-line);
+  }
+  .examples dd strong {
+    color: var(--c-blue-deep);
+    font-size: 18px;
+  }
+  .subsidy {
+    display: flex;
+    gap: 20px;
+    max-width: 900px;
+    margin: 20px auto 0;
+    padding: 24px 28px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #fff8e6, #fff);
+    border: 1px solid #f1dca5;
+  }
+  .subsidy__icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--grad-gold);
+    color: #1b1405;
+  }
+  .subsidy__title {
+    font-weight: 900;
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .subsidy .note {
+    margin-top: 6px;
+  }
+  .price__cta {
+    margin-top: 40px;
+    text-align: center;
+  }
+  @media (max-width: 767px) {
+    .plans {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .plan__plus {
+      justify-self: center;
+    }
+    .plan {
+      padding: 28px 20px;
+    }
+    .examples,
+    .subsidy {
+      padding: 20px;
+    }
+    .subsidy {
+      flex-direction: column;
+      gap: 12px;
+    }
+    .price__cta .btn {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,222 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import Icon from './Icon.astro';
+import { nav } from '../data/site';
+import { url, anchor } from '../lib/url';
+---
+
+<header class="header" data-header>
+  <div class="header__inner container">
+    <a class="header__logo" href={url()} aria-label="X Force トップへ">
+      <Image src={logo} alt="X Force" width={150} densities={[1, 2]} loading="eager" />
+    </a>
+
+    <nav class="header__nav" aria-label="メインメニュー">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={anchor(item.href)}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn btn--primary btn--sm header__cta" href={anchor('#contact')}>
+      無料で相談する
+    </a>
+
+    <button class="header__toggle" type="button" aria-expanded="false" aria-controls="drawer" data-menu-toggle>
+      <span class="sr-only">メニューを開く</span>
+      <Icon name="menu" size={26} class="icon-open" />
+      <Icon name="close" size={26} class="icon-close" />
+    </button>
+  </div>
+
+</header>
+
+<!-- ヘッダーの backdrop-filter の影響を受けないよう、メニューはヘッダーの外に置く -->
+<div class="drawer" id="drawer" data-drawer hidden>
+  <nav aria-label="スマートフォン用メニュー">
+    <ul>
+      {nav.map((item, i) => (
+        <li style={`--i:${i}`}>
+          <a href={anchor(item.href)} data-drawer-link>
+            {item.label}
+            <Icon name="arrow" size={20} />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="btn btn--primary drawer__cta" href={anchor('#contact')} data-drawer-link>
+      無料で相談する
+      <Icon name="arrow" size={20} />
+    </a>
+  </nav>
+</div>
+
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    height: var(--header-h);
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease,
+      backdrop-filter 0.3s ease;
+  }
+  .header.is-scrolled,
+  .header.is-open {
+    background: rgba(8, 12, 22, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 var(--c-line-dark);
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 100%;
+  }
+  .header__logo {
+    flex-shrink: 0;
+    display: block;
+  }
+  .header__logo :global(img) {
+    width: 132px;
+    height: auto;
+  }
+  .header__nav {
+    margin-left: auto;
+  }
+  .header__nav ul {
+    display: flex;
+    gap: clamp(14px, 2vw, 28px);
+  }
+  .header__nav a {
+    position: relative;
+    color: var(--c-text-on-dark);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 6px 0;
+  }
+  .header__nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--grad-brand);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .header__nav a:hover::after {
+    transform: scaleX(1);
+  }
+  .header__toggle {
+    display: none;
+    margin-left: auto;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    cursor: pointer;
+  }
+  .header__toggle :global(.icon-close),
+  .header.is-open .header__toggle :global(.icon-open) {
+    display: none;
+  }
+  .header.is-open .header__toggle :global(.icon-close) {
+    display: block;
+  }
+
+  .drawer {
+    position: fixed;
+    z-index: 99;
+    inset: var(--header-h) 0 0;
+    background: rgba(8, 12, 22, 0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 24px var(--gutter) 40px;
+    overflow-y: auto;
+  }
+  .drawer ul {
+    border-top: 1px solid var(--c-line-dark);
+  }
+  .drawer li {
+    border-bottom: 1px solid var(--c-line-dark);
+    animation: drawer-in 0.4s ease both;
+    animation-delay: calc(var(--i) * 0.04s);
+  }
+  .drawer li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 4px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .drawer li a :global(svg) {
+    color: var(--c-gold);
+  }
+  .drawer__cta {
+    width: 100%;
+    margin-top: 32px;
+  }
+  @keyframes drawer-in {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .header__nav,
+    .header__cta {
+      display: none;
+    }
+    .header__toggle {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 767px) {
+    .header__logo :global(img) {
+      width: 112px;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const drawer = document.querySelector<HTMLElement>('[data-drawer]')!;
+
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    header.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('.sr-only')!.textContent = open ? 'メニューを閉じる' : 'メニューを開く';
+    drawer.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  drawer.querySelectorAll('[data-drawer-link]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setOpen(false));
+</script>

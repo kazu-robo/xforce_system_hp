@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../../assets/brand/logo-mark.png';
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import { videos } from '../../data/content';
+---
+
+<section class="section section--dark" id="movie">
+  <div class="container">
+    <SectionHeading en="Movie">
+      動画でわかる X Force
+    </SectionHeading>
+
+    {
+      videos.length === 0 ? (
+        <div class="movie-soon" data-reveal>
+          <Image src={mark} alt="" width={160} densities={[1, 2]} class="movie-soon__mark" />
+          <p class="movie-soon__label num">COMING SOON</p>
+          <p>YouTubeで動画を公開予定です。</p>
+        </div>
+      ) : (
+        <div class="movies">
+          {videos.map((v, i) => (
+            <div class:list={['movie', { 'movie--main': i === 0 }]} data-reveal>
+              <button class="movie__player" type="button" data-youtube={v.id} aria-label={`動画を再生：${v.title}`}>
+                <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+                <span class="movie__play">
+                  <Icon name="play" size={28} />
+                </span>
+              </button>
+              <p class="movie__title">{v.title}</p>
+            </div>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .movie-soon {
+    display: grid;
+    place-items: center;
+    gap: 8px;
+    max-width: 880px;
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(circle at 50% 40%, rgba(47, 139, 255, 0.2), transparent 60%),
+      rgba(255, 255, 255, 0.03);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    text-align: center;
+    align-content: center;
+    color: var(--c-text-on-dark-sub);
+  }
+  .movie-soon__mark {
+    width: clamp(80px, 14vw, 140px);
+    height: auto;
+    opacity: 0.9;
+  }
+  .movie-soon__label {
+    font-size: clamp(22px, 4vw, 36px);
+    letter-spacing: 0.24em;
+    color: #fff;
+  }
+  .movies {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .movie--main {
+    grid-column: 1 / -1;
+    max-width: 880px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .movie__player {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #000;
+    cursor: pointer;
+  }
+  .movie__player img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+  .movie__player:hover img {
+    opacity: 1;
+  }
+  .movie__player :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .movie__play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--grad-gold);
+    color: #1b1405;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  }
+  .movie__title {
+    margin-top: 10px;
+    font-weight: 700;
+    color: #fff;
+  }
+  @media (max-width: 767px) {
+    .movies {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // クリックされた時に初めてYouTubeプレーヤーを読み込む（表示速度対策）
+  document.querySelectorAll<HTMLButtonElement>('[data-youtube]').forEach((btn) => {
+    btn.addEventListener(
+      'click',
+      () => {
+        const id = btn.dataset.youtube;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+        iframe.title = btn.getAttribute('aria-label') ?? 'YouTube video';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        btn.replaceChildren(iframe);
+        const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+        gtag?.('event', 'video_play', { video_id: id });
+      },
+      { once: true },
+    );
+  });
+</script>

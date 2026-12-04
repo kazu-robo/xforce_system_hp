@@ -1,0 +1,347 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../../assets/brand/logo-mark.png';
+import Icon from '../Icon.astro';
+import { site, numbers } from '../../data/site';
+import { anchor } from '../../lib/url';
+---
+
+<section class="hero" id="top" data-hide-mobile-cta>
+  <div class="hero__bg" aria-hidden="true">
+    <span class="hero__beam hero__beam--1"></span>
+    <span class="hero__beam hero__beam--2"></span>
+    <span class="hero__beam hero__beam--3"></span>
+    <span class="hero__grid"></span>
+  </div>
+
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <p class="hero__label">中小企業のためのオーダーメイドシステム開発</p>
+      <h1 class="hero__title">
+        <span class="hero__line" style="--d:.05s">{site.catchcopy[0]}</span>
+        <span class="hero__line" style="--d:.2s">{site.catchcopy[1]}</span>
+        <span class="hero__line hero__line--accent" style="--d:.35s"><span class="text-grad">{site.catchcopy[2]}</span></span>
+      </h1>
+      <p class="hero__sub">{site.subcopy}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={anchor('#contact')} data-track="cta_hero">
+          無料で相談する
+          <Icon name="arrow" size={20} />
+        </a>
+        <a class="btn btn--ghost" href={anchor('#cases')}>導入事例を見る</a>
+      </div>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__ring"></div>
+      <div class="hero__ring hero__ring--2"></div>
+      <Image src={mark} alt="" width={520} densities={[1, 2]} loading="eager" class="hero__mark" />
+    </div>
+  </div>
+
+  <div class="container">
+    <ul class="hero__stats">
+      <li>
+        <span class="hero__stat-label">初期費用</span>
+        <span class="hero__stat-value"><span class="num">{numbers.initialFrom}</span>万円〜</span>
+      </li>
+      <li>
+        <span class="hero__stat-label">開発期間</span>
+        <span class="hero__stat-value">最短<span class="num">{numbers.shortestMonths}</span>ヶ月</span>
+      </li>
+      <li>
+        <span class="hero__stat-label">社員{numbers.juku.employees}名の学習塾で</span>
+        <span class="hero__stat-value">3年<span class="num">{numbers.juku.saving}</span>万円削減</span>
+      </li>
+    </ul>
+    <p class="hero__tax note">※価格はすべて税別です。</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    padding: calc(var(--header-h) + clamp(32px, 7vw, 88px)) 0 clamp(40px, 6vw, 72px);
+    background:
+      radial-gradient(ellipse 70% 60% at 78% 40%, rgba(47, 139, 255, 0.22), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 70% 75%, rgba(232, 184, 74, 0.1), transparent 70%),
+      linear-gradient(180deg, #060912 0%, #0a1224 100%);
+    color: #fff;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 75%);
+  }
+  .hero__beam {
+    position: absolute;
+    width: 2px;
+    height: 160%;
+    top: -30%;
+    transform: rotate(32deg);
+    background: linear-gradient(to bottom, transparent, rgba(47, 139, 255, 0.7), transparent);
+    animation: beam 7s ease-in-out infinite;
+    opacity: 0.6;
+  }
+  .hero__beam--1 {
+    left: 58%;
+  }
+  .hero__beam--2 {
+    left: 72%;
+    animation-delay: -2.5s;
+    background: linear-gradient(to bottom, transparent, rgba(232, 184, 74, 0.7), transparent);
+  }
+  .hero__beam--3 {
+    left: 88%;
+    transform: rotate(-32deg);
+    animation-delay: -4.5s;
+  }
+  @keyframes beam {
+    0%,
+    100% {
+      opacity: 0.15;
+      translate: 0 -6%;
+    }
+    50% {
+      opacity: 0.7;
+      translate: 0 6%;
+    }
+  }
+
+  .hero__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 24px;
+  }
+  .hero__label {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(47, 139, 255, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(47, 139, 255, 0.4);
+    color: #b9d6ff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .hero__title {
+    margin-top: 22px;
+    font-size: clamp(38px, 7.2vw, 80px);
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: 0.01em;
+  }
+  .hero__line {
+    display: block;
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d);
+  }
+  .hero__line--accent {
+    position: relative;
+    width: fit-content;
+  }
+  .hero__line--accent::after {
+    /* 「ぶち壊す」を強調する斜めのスラッシュ */
+    content: '';
+    position: absolute;
+    left: -2%;
+    right: -4%;
+    bottom: -0.06em;
+    height: 0.1em;
+    background: var(--grad-brand);
+    transform: skewX(-30deg) scaleX(0);
+    transform-origin: left;
+    animation: slash 0.7s 0.9s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+    opacity: 0.85;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.5em);
+    }
+  }
+  @keyframes slash {
+    to {
+      transform: skewX(-30deg) scaleX(1);
+    }
+  }
+  .hero__sub {
+    margin-top: 24px;
+    max-width: 560px;
+    color: var(--c-text-on-dark);
+    font-size: clamp(15px, 1.7vw, 17px);
+    opacity: 0.9;
+    animation: rise 0.9s 0.5s both;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 36px;
+    animation: rise 0.9s 0.65s both;
+  }
+
+  .hero__visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+  }
+  .hero__mark {
+    position: relative;
+    width: 88%;
+    height: auto;
+    filter: drop-shadow(0 0 40px rgba(47, 139, 255, 0.35));
+    animation:
+      float 6s ease-in-out infinite,
+      fade-in 1.2s 0.2s both;
+  }
+  .hero__ring {
+    position: absolute;
+    inset: 6%;
+    border-radius: 50%;
+    border: 1px solid rgba(47, 139, 255, 0.25);
+    animation: spin 30s linear infinite;
+  }
+  .hero__ring::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c-gold);
+    box-shadow: 0 0 16px var(--c-gold);
+  }
+  .hero__ring--2 {
+    inset: 16%;
+    border-color: rgba(232, 184, 74, 0.18);
+    animation-duration: 22s;
+    animation-direction: reverse;
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      scale: 0.9;
+    }
+  }
+
+  .hero__stats {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: clamp(40px, 6vw, 64px);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(6px);
+    animation: rise 0.9s 0.8s both;
+  }
+  .hero__stats li {
+    padding: 22px 24px;
+    text-align: center;
+  }
+  .hero__stats li + li {
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .hero__stat-label {
+    display: block;
+    color: var(--c-text-on-dark-sub);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .hero__stat-value {
+    display: block;
+    color: #fff;
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .hero__stat-value .num {
+    margin: 0 2px;
+    font-size: clamp(32px, 4vw, 44px);
+    background: var(--grad-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero__tax {
+    margin-top: 10px;
+    text-align: right;
+    color: var(--c-text-on-dark-sub);
+  }
+
+  @media (max-width: 1023px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+    }
+    .hero__visual {
+      position: absolute;
+      right: -18%;
+      top: -6%;
+      width: 70%;
+      opacity: 0.35;
+      z-index: -1;
+    }
+  }
+  @media (max-width: 767px) {
+    .hero {
+      min-height: auto;
+    }
+    .hero__visual {
+      width: 92%;
+      right: -40%;
+      top: -2%;
+      opacity: 0.28;
+    }
+    .hero__actions .btn {
+      flex: 1 1 100%;
+    }
+    .hero__stats {
+      grid-template-columns: 1fr;
+    }
+    .hero__stats li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      text-align: left;
+    }
+    .hero__stats li + li {
+      border-left: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hero__stat-value .num {
+      font-size: 30px;
+    }
+  }
+</style>

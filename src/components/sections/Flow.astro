@@ -1,0 +1,119 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import { flow } from '../../data/content';
+import { numbers } from '../../data/site';
+---
+
+<section class="section" id="flow">
+  <div class="container">
+    <SectionHeading en="Flow">
+      ご相談から導入まで、<br class="sp" /><span class="text-blue">最短{numbers.shortestMonths}ヶ月</span>。
+      <Fragment slot="lead">ご相談・お見積りは無料です。途中で画面を確認しながら進めるので、イメージと違う…がありません。</Fragment>
+    </SectionHeading>
+
+    <ol class="flow">
+      {
+        flow.map((f, i) => (
+          <li data-reveal style={`--delay:${i * 0.08}s`}>
+            <span class="flow__step num">
+              STEP<b>{String(i + 1).padStart(2, '0')}</b>
+            </span>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .sp {
+    display: none;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    counter-reset: flow;
+  }
+  .flow li {
+    position: relative;
+    padding: 28px 20px;
+    border-radius: var(--radius);
+    background: var(--c-bg-alt);
+  }
+  .flow li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -13px;
+    top: 44px;
+    z-index: 1;
+    border: 9px solid transparent;
+    border-left: 10px solid var(--c-blue);
+  }
+  .flow__step {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--c-blue-deep);
+  }
+  .flow__step b {
+    font-size: 30px;
+    letter-spacing: 0;
+  }
+  .flow h3 {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: 900;
+  }
+  .flow p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--c-text-sub);
+  }
+  @media (max-width: 1199px) {
+    .flow {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .flow li {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      column-gap: 16px;
+      padding: 20px;
+    }
+    .flow__step {
+      grid-row: span 2;
+      flex-direction: column;
+      gap: 0;
+    }
+    .flow h3 {
+      margin-top: 0;
+    }
+    .flow p {
+      margin-top: 4px;
+    }
+    .flow li:not(:last-child)::after {
+      right: auto;
+      left: 40px;
+      top: auto;
+      bottom: -15px;
+      border: 9px solid transparent;
+      border-top: 10px solid var(--c-blue);
+    }
+  }
+  @media (max-width: 767px) {
+    .sp {
+      display: inline;
+    }
+    .flow li {
+      grid-template-columns: 64px 1fr;
+    }
+    .flow li:not(:last-child)::after {
+      left: 26px;
+    }
+  }
+</style>

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# ローカル専用（公開リポジトリに含めない）
+.claude/
+docs/

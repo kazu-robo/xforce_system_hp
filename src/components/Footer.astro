@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import { nav, site } from '../data/site';
+import { url, anchor } from '../lib/url';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href={url()} aria-label="X Force トップへ">
+        <Image src={logo} alt="X Force" width={200} densities={[1, 2]} />
+      </a>
+      <p>中小企業のためのオーダーメイドシステム開発<br />{site.area}</p>
+    </div>
+    <nav class="footer__nav" aria-label="フッターメニュー">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={anchor(item.href)}>{item.label}</a>
+          </li>
+        ))}
+        <li><a href={anchor('#company')}>会社概要</a></li>
+        <li><a href={anchor('#contact')}>お問い合わせ</a></li>
+        <li><a href={url('privacy/')}>プライバシーポリシー</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container">
+    <p class="footer__copy">© {year} X Force</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--c-ink);
+    color: var(--c-text-on-dark-sub);
+    padding: 64px 0 calc(32px + env(safe-area-inset-bottom));
+    font-size: 14px;
+  }
+  .footer__inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--c-line-dark);
+  }
+  .footer__brand :global(img) {
+    width: 170px;
+    height: auto;
+    margin-bottom: 16px;
+  }
+  .footer__nav ul {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 12px 24px;
+    justify-content: end;
+  }
+  .footer__nav a {
+    text-decoration: none;
+    color: var(--c-text-on-dark);
+  }
+  .footer__nav a:hover {
+    color: var(--c-gold);
+  }
+  .footer__copy {
+    padding-top: 24px;
+    font-family: var(--font-en);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  @media (max-width: 767px) {
+    .footer {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+    .footer__inner {
+      grid-template-columns: 1fr;
+    }
+    .footer__nav ul {
+      grid-template-columns: repeat(2, 1fr);
+      justify-content: start;
+    }
+  }
+</style>
